@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Island Halbdistanz | Triathlon am Staffelsee</title>
+<meta name="description" content="Halbdistanz-Triathlon am Staffelsee: 1,9 km Schwimmen um zwei Inseln, Rad und Laufen um alle sieben. Ausgerichtet vom Roten Stern Murnau.">
+<meta name="theme-color" content="#10304A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Seven Island Halbdistanz">
+<meta property="og:description" content="Triathlon am Staffelsee. Schwimmen um zwei Inseln, Rad und Laufen um alle sieben.">
+<meta property="og:image" content="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="kopfzeile">
+  <div class="huelle kopfzeile__innen">
+    <a class="kopfzeile__logo" href="#start"><img src="assets/img/logo.svg" alt="">Seven Island</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navigation">Menü</button>
+    <nav class="navigation" id="navigation" aria-label="Hauptnavigation">
+      <a href="#inseln">Inseln</a>
+      <a href="#strecken">Strecken</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#teilnahme">Teilnahme</a>
+      <a href="#fragen">Fragen</a>
+      <a class="knopf knopf--klein" href="anmeldung.html">Anmelden</a>
+    </nav>
+  </div>
+</header>
+
+<main id="start">
+
+  <section class="einstieg">
+    <div class="huelle">
+      <div class="einstieg__raster">
+        <div>
+          <h1>Seven Island <span>Halbdistanz</span></h1>
+          <p class="einstieg__zeile"><span data-inhalt="datum-lang">Samstag, 31. Juli 2027</span> | <span data-inhalt="ort">Strandbad Seehausen am Staffelsee</span></p>
+          <p class="einstieg__verein">Ausgerichtet vom Roten Stern Murnau</p>
+          <div class="einstieg__knoepfe">
+            <a class="knopf" href="anmeldung.html">Zur Anmeldung</a>
+            <a class="knopf knopf--hell" href="#strecken">Strecken ansehen</a>
+          </div>
+          <span class="countdown" id="countdown" hidden></span>
+        </div>
+        <div class="einstieg__bild">
+          <img src="assets/img/logo.svg" alt="Logo: der Staffelsee mit seinen sieben Inseln und einem roten Stern für Murnau" width="440" height="440">
+        </div>
+      </div>
+
+      <div class="zahlen">
+        <div class="zahl" style="--farbe: var(--schwimmen)">
+          <div class="zahl__wert"><span data-stat="schwimmen-km">1,9</span><small>km</small></div>
+          <div class="zahl__name">Schwimmen um 2 Inseln</div>
+        </div>
+        <div class="zahl" style="--farbe: #5FBF86">
+          <div class="zahl__wert"><span data-stat="rad-km">114</span><small>km</small></div>
+          <div class="zahl__name">Rad um alle 7 Inseln, <span data-stat="rad-hm">1.030</span> Höhenmeter</div>
+        </div>
+        <div class="zahl" style="--farbe: var(--rot-hell)">
+          <div class="zahl__wert"><span data-stat="laufen-km">20,6</span><small>km</small></div>
+          <div class="zahl__name">Laufen um alle 7 Inseln</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" id="neuigkeiten" hidden>
+    <div class="huelle">
+      <div class="abschnitt__kopf">
+        <span class="marke">Neuigkeiten</span>
+        <h2>Was gerade passiert</h2>
+      </div>
+      <div class="neu" id="neu-liste"></div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="inseln">
+    <div class="huelle">
+      <div class="abschnitt__kopf">
+        <span class="marke">Die Idee</span>
+        <h2>Sieben Inseln, ein See</h2>
+        <p>Im Staffelsee liegen sieben Inseln. Beim Schwimmen umrundest du zwei davon. Auf dem Rad und beim Laufen fährst und läufst du einmal um den ganzen See und damit um alle sieben.</p>
+      </div>
+
+      <div class="inseln">
+        <figure class="inselkarte" aria-label="Karte der sieben Inseln im Staffelsee">
+          <svg viewBox="60 88 410 340" role="img" aria-labelledby="inselkarte-titel">
+            <title id="inselkarte-titel">Der Staffelsee mit seinen sieben Inseln</title>
+            <path class="see-rad" fill="none" stroke="#5FBF86" stroke-width="26" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round" d="M256.7 111.8C264.2 104.8 286.8 100.4 300.1 99.2C313.4 98.0 327.9 98.3 336.5 104.8C345.1 111.3 346.3 127.2 351.9 138.4C357.5 149.6 365.9 158.0 370.1 172.0C374.3 186.0 375.7 208.4 377.1 222.4C378.5 236.4 379.7 246.7 378.5 256.0C377.3 265.3 371.3 270.0 370.1 278.4C368.9 286.8 368.7 298.9 371.5 306.4C374.3 313.9 387.8 316.7 386.9 323.2C386.0 329.7 369.9 339.3 365.9 345.6C361.9 351.9 356.3 358.4 363.1 361.0C369.9 363.6 394.6 356.8 406.5 361.0C418.4 365.2 431.7 379.4 434.5 386.2C437.3 393.0 436.4 397.6 423.3 401.6C410.2 405.6 381.3 408.1 356.1 410.0C330.9 411.9 304.8 412.1 272.1 412.8C239.4 413.5 186.5 415.6 160.1 414.2C133.7 412.8 122.8 411.4 113.9 404.4C105.0 397.4 101.1 379.7 106.9 372.2C112.7 364.7 146.6 363.6 148.9 359.6C151.2 355.6 128.4 354.5 120.9 348.4C113.4 342.3 111.3 330.2 104.1 323.2C96.9 316.2 81.5 312.5 77.5 306.4C73.5 300.3 74.0 291.5 80.3 286.8C86.6 282.1 107.6 287.7 115.3 278.4C123.0 269.1 120.9 240.6 126.5 230.8C132.1 221.0 139.6 219.4 148.9 219.6C158.2 219.8 174.1 226.6 182.5 232.2C190.9 237.8 191.4 246.0 199.3 253.2C207.2 260.4 219.4 270.2 230.1 275.6C240.8 281.0 256.2 287.0 263.7 285.4C271.2 283.8 269.8 267.7 274.9 265.8C280.0 263.9 294.5 277.5 294.5 274.2C294.5 270.9 280.0 257.6 274.9 246.2C269.8 234.8 267.2 217.3 263.7 205.6C260.2 193.9 255.3 186.9 253.9 176.2C252.5 165.5 254.8 151.9 255.3 141.2C255.8 130.5 249.2 118.8 256.7 111.8Z"/>
+            <path class="see-lauf" fill="none" stroke="#E0412F" stroke-width="11" stroke-dasharray="6 5" stroke-linejoin="round" d="M256.7 111.8C264.2 104.8 286.8 100.4 300.1 99.2C313.4 98.0 327.9 98.3 336.5 104.8C345.1 111.3 346.3 127.2 351.9 138.4C357.5 149.6 365.9 158.0 370.1 172.0C374.3 186.0 375.7 208.4 377.1 222.4C378.5 236.4 379.7 246.7 378.5 256.0C377.3 265.3 371.3 270.0 370.1 278.4C368.9 286.8 368.7 298.9 371.5 306.4C374.3 313.9 387.8 316.7 386.9 323.2C386.0 329.7 369.9 339.3 365.9 345.6C361.9 351.9 356.3 358.4 363.1 361.0C369.9 363.6 394.6 356.8 406.5 361.0C418.4 365.2 431.7 379.4 434.5 386.2C437.3 393.0 436.4 397.6 423.3 401.6C410.2 405.6 381.3 408.1 356.1 410.0C330.9 411.9 304.8 412.1 272.1 412.8C239.4 413.5 186.5 415.6 160.1 414.2C133.7 412.8 122.8 411.4 113.9 404.4C105.0 397.4 101.1 379.7 106.9 372.2C112.7 364.7 146.6 363.6 148.9 359.6C151.2 355.6 128.4 354.5 120.9 348.4C113.4 342.3 111.3 330.2 104.1 323.2C96.9 316.2 81.5 312.5 77.5 306.4C73.5 300.3 74.0 291.5 80.3 286.8C86.6 282.1 107.6 287.7 115.3 278.4C123.0 269.1 120.9 240.6 126.5 230.8C132.1 221.0 139.6 219.4 148.9 219.6C158.2 219.8 174.1 226.6 182.5 232.2C190.9 237.8 191.4 246.0 199.3 253.2C207.2 260.4 219.4 270.2 230.1 275.6C240.8 281.0 256.2 287.0 263.7 285.4C271.2 283.8 269.8 267.7 274.9 265.8C280.0 263.9 294.5 277.5 294.5 274.2C294.5 270.9 280.0 257.6 274.9 246.2C269.8 234.8 267.2 217.3 263.7 205.6C260.2 193.9 255.3 186.9 253.9 176.2C252.5 165.5 254.8 151.9 255.3 141.2C255.8 130.5 249.2 118.8 256.7 111.8Z"/>
+            <path fill="#9FD4E0" d="M256.7 111.8C264.2 104.8 286.8 100.4 300.1 99.2C313.4 98.0 327.9 98.3 336.5 104.8C345.1 111.3 346.3 127.2 351.9 138.4C357.5 149.6 365.9 158.0 370.1 172.0C374.3 186.0 375.7 208.4 377.1 222.4C378.5 236.4 379.7 246.7 378.5 256.0C377.3 265.3 371.3 270.0 370.1 278.4C368.9 286.8 368.7 298.9 371.5 306.4C374.3 313.9 387.8 316.7 386.9 323.2C386.0 329.7 369.9 339.3 365.9 345.6C361.9 351.9 356.3 358.4 363.1 361.0C369.9 363.6 394.6 356.8 406.5 361.0C418.4 365.2 431.7 379.4 434.5 386.2C437.3 393.0 436.4 397.6 423.3 401.6C410.2 405.6 381.3 408.1 356.1 410.0C330.9 411.9 304.8 412.1 272.1 412.8C239.4 413.5 186.5 415.6 160.1 414.2C133.7 412.8 122.8 411.4 113.9 404.4C105.0 397.4 101.1 379.7 106.9 372.2C112.7 364.7 146.6 363.6 148.9 359.6C151.2 355.6 128.4 354.5 120.9 348.4C113.4 342.3 111.3 330.2 104.1 323.2C96.9 316.2 81.5 312.5 77.5 306.4C73.5 300.3 74.0 291.5 80.3 286.8C86.6 282.1 107.6 287.7 115.3 278.4C123.0 269.1 120.9 240.6 126.5 230.8C132.1 221.0 139.6 219.4 148.9 219.6C158.2 219.8 174.1 226.6 182.5 232.2C190.9 237.8 191.4 246.0 199.3 253.2C207.2 260.4 219.4 270.2 230.1 275.6C240.8 281.0 256.2 287.0 263.7 285.4C271.2 283.8 269.8 267.7 274.9 265.8C280.0 263.9 294.5 277.5 294.5 274.2C294.5 270.9 280.0 257.6 274.9 246.2C269.8 234.8 267.2 217.3 263.7 205.6C260.2 193.9 255.3 186.9 253.9 176.2C252.5 165.5 254.8 151.9 255.3 141.2C255.8 130.5 249.2 118.8 256.7 111.8Z"/>
+            <circle class="schwimmring" cx="361.0" cy="267.9" r="9"/>
+            <circle class="schwimmring" cx="354.7" cy="342.1" r="9"/>
+            <path class="insel" data-insel="woerth" fill="#10304A" d="M249.0 331.6C252.8 327.0 268.7 329.9 274.9 328.8C281.1 327.8 283.6 323.9 290.3 324.6C297.0 325.3 313.4 334.1 319.7 333.7C326.0 333.3 327.8 322.6 332.3 321.8C336.8 321.0 350.6 325.0 349.8 328.1C349.0 331.2 333.7 339.3 326.7 342.8C319.7 346.3 305.1 347.8 302.9 351.2C300.7 354.6 312.1 360.8 312.0 365.2C311.9 369.6 308.8 379.3 302.2 380.6C295.6 381.9 275.8 376.8 267.9 373.6C260.0 370.5 252.5 365.9 249.7 359.6C246.9 353.3 245.2 336.2 249.0 331.6Z"/>
+            <path class="insel" data-insel="buchau" fill="#10304A" d="M326.7 261.6C328.0 260.3 337.5 261.8 340.7 264.4C343.9 267.0 348.1 276.9 350.5 281.2C352.9 285.5 359.5 295.9 358.9 296.6C358.3 297.3 350.0 289.8 346.3 286.8C342.6 283.8 333.5 277.6 330.9 274.2C328.3 270.8 325.4 262.9 326.7 261.6Z"/>
+            <path class="insel" data-insel="grosse-birke" fill="#10304A" d="M175.5 363.8C176.6 362.5 188.8 360.7 192.3 359.6C195.8 358.5 198.8 354.7 202.1 355.4C205.4 356.1 217.9 363.9 216.8 365.2C215.7 366.5 198.1 364.6 193.7 365.2C189.3 365.8 186.3 369.6 183.9 369.4C181.5 369.2 174.4 365.1 175.5 363.8Z"/>
+            <ellipse class="insel" data-insel="muehlwoerth" fill="#10304A" cx="290.3" cy="160.8" rx="7" ry="4.5"/>
+            <ellipse class="insel" data-insel="kleine-birke" fill="#10304A" cx="228.7" cy="362.4" rx="5.5" ry="3"/>
+            <circle class="insel" data-insel="gradeneiland" fill="#10304A" cx="361.0" cy="267.9" r="3.2"/>
+            <circle class="insel" data-insel="jakobsinsel" fill="#10304A" cx="354.7" cy="342.1" r="3.2"/>
+            <polygon fill="#E0412F" points="440.0,300.0 447.1,320.3 468.5,320.7 451.4,333.7 457.6,354.3 440.0,342.0 422.4,354.3 428.6,333.7 411.5,320.7 432.9,320.3" transform="translate(440 327) scale(0.6) translate(-440 -327)"/>
+            <text x="440" y="358" text-anchor="middle">Murnau</text>
+            <text x="300" y="164">Mühlwörth</text>
+            <text x="320" y="279" text-anchor="end">Buchau</text>
+            <text x="374" y="262">Gradeneiland</text>
+            <text x="292" y="396" text-anchor="middle">Wörth</text>
+            <text x="367" y="338">Jakobsinsel</text>
+            <text x="192" y="349" text-anchor="middle">Große Birke</text>
+            <text x="226" y="381" text-anchor="middle">Kleine Birke</text>
+          </svg>
+          <figcaption class="inselkarte__legende">
+            <span style="--farbe: var(--schwimmen)"><i></i>Schwimmen</span>
+            <span style="--farbe: #5FBF86"><i></i>Rad</span>
+            <span style="--farbe: var(--rot-hell)"><i></i>Laufen</span>
+            <span>Schematische Darstellung</span>
+          </figcaption>
+        </figure>
+
+        <ol class="inselliste">
+          <li data-insel="woerth">
+            <h3>Wörth <span class="etikett" style="--farbe: var(--rad)">Rad</span><span class="etikett" style="--farbe: var(--laufen)">Laufen</span></h3>
+            <p>Die größte Insel und die einzige, auf der das ganze Jahr Menschen wohnen. Auf Wörth steht die Kapelle St. Simpert.</p>
+          </li>
+          <li data-insel="buchau">
+            <h3>Buchau <span class="etikett" style="--farbe: var(--rad)">Rad</span><span class="etikett" style="--farbe: var(--laufen)">Laufen</span></h3>
+            <p>Die zweitgrößte Insel. Im Sommer gibt es dort einen Zeltplatz, auf dem nur Zelte stehen dürfen.</p>
+          </li>
+          <li data-insel="grosse-birke">
+            <h3>Große Birke <span class="etikett" style="--farbe: var(--rad)">Rad</span><span class="etikett" style="--farbe: var(--laufen)">Laufen</span></h3>
+            <p>Liegt im Obersee, dem südwestlichen Teil des Staffelsees.</p>
+          </li>
+          <li data-insel="kleine-birke">
+            <h3>Kleine Birke <span class="etikett" style="--farbe: var(--rad)">Rad</span><span class="etikett" style="--farbe: var(--laufen)">Laufen</span></h3>
+            <p>Liegt gleich neben der Großen Birke, ebenfalls im Obersee.</p>
+          </li>
+          <li data-insel="muehlwoerth">
+            <h3>Mühlwörth <span class="etikett" style="--farbe: var(--rad)">Rad</span><span class="etikett" style="--farbe: var(--laufen)">Laufen</span></h3>
+            <p>Die nördlichste Insel. Sie ist in Privatbesitz und liegt im Naturschutzgebiet. Betreten ist verboten.</p>
+          </li>
+          <li data-insel="gradeneiland">
+            <h3>Gradeneiland <span class="etikett" style="--farbe: var(--schwimmen)">Schwimmen</span><span class="etikett" style="--farbe: var(--rad)">Rad</span><span class="etikett" style="--farbe: var(--laufen)">Laufen</span></h3>
+            <p>Die zweitkleinste Insel. Um sie herum führt die Schwimmstrecke.</p>
+          </li>
+          <li data-insel="jakobsinsel">
+            <h3>Jakobsinsel <span class="etikett" style="--farbe: var(--schwimmen)">Schwimmen</span><span class="etikett" style="--farbe: var(--rad)">Rad</span><span class="etikett" style="--farbe: var(--laufen)">Laufen</span></h3>
+            <p>Mit rund 140 Quadratmetern die kleinste Insel im See. Die zweite Insel, die du beim Schwimmen umrundest.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" id="strecken">
+    <div class="huelle">
+      <div class="abschnitt__kopf">
+        <span class="marke">Die Strecken</span>
+        <h2>Schwimmen, Rad, Laufen</h2>
+        <p>Start und Ziel aller drei Strecken liegen am Strandbad Seehausen. Fahr mit der Maus über das Höhenprofil, dann zeigt die Karte, wo du gerade bist.</p>
+      </div>
+
+      <div class="reiter" role="tablist" aria-label="Strecke wählen">
+        <button type="button" role="tab" id="reiter-schwimmen" aria-controls="strecke-schwimmen" aria-selected="true" style="--farbe: var(--schwimmen)">Schwimmen</button>
+        <button type="button" role="tab" id="reiter-rad" aria-controls="strecke-rad" aria-selected="false" tabindex="-1" style="--farbe: var(--rad)">Rad</button>
+        <button type="button" role="tab" id="reiter-laufen" aria-controls="strecke-laufen" aria-selected="false" tabindex="-1" style="--farbe: var(--laufen)">Laufen</button>
+      </div>
+
+      <div class="strecke aktiv" id="strecke-schwimmen" role="tabpanel" aria-labelledby="reiter-schwimmen" data-strecke="schwimmen">
+        <div class="strecke__raster">
+          <div class="karte" data-karte></div>
+          <div class="strecke__info">
+            <div class="kennzahlen" data-kennzahlen></div>
+            <div class="strecke__text">
+              <p>Du startest am Strandbad Seehausen und schwimmst eine Runde um Gradeneiland und Jakobsinsel. Danach geht es zurück zum Strandbad. Bojen markieren die Strecke.</p>
+              <p>Bis 24,5 Grad Wassertemperatur ist der Neoprenanzug erlaubt.</p>
+            </div>
+            <div class="strecke__knoepfe" data-knoepfe></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strecke" id="strecke-rad" role="tabpanel" aria-labelledby="reiter-rad" data-strecke="rad">
+        <div class="strecke__raster">
+          <div class="karte" data-karte></div>
+          <div class="strecke__info">
+            <div class="kennzahlen" data-kennzahlen></div>
+            <div class="strecke__text">
+              <p>Vom Strandbad fährst du nach Westen ins Ammertal und weiter bis zum Premer Lechsee. Auf dem Rückweg kommst du an der Wieskirche vorbei. Kurz dahinter liegt der höchste Punkt der Strecke, auf der Karte rot markiert.</p>
+              <p>Den Schluss bildet eine Runde um den Staffelsee. Die Straßen sind nicht gesperrt, es gilt die Straßenverkehrsordnung.</p>
+            </div>
+            <div class="strecke__knoepfe" data-knoepfe></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strecke" id="strecke-laufen" role="tabpanel" aria-labelledby="reiter-laufen" data-strecke="laufen">
+        <div class="strecke__raster">
+          <div class="karte" data-karte></div>
+          <div class="strecke__info">
+            <div class="kennzahlen" data-kennzahlen></div>
+            <div class="strecke__text">
+              <p>Die Laufstrecke führt einmal um den ganzen See und damit um alle sieben Inseln. Unterwegs kommst du am Seebad Murnau vorbei.</p>
+              <p>Ins Ziel läufst du am Strandbad Seehausen, wenige Meter neben dem Schwimmstart.</p>
+            </div>
+            <div class="strecke__knoepfe" data-knoepfe></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profil" id="profil">
+        <div class="profil__kopf"><span>Höhenprofil</span><span id="profil-bereich"></span></div>
+        <svg id="profil-svg" preserveAspectRatio="none" aria-label="Höhenprofil der gewählten Strecke"></svg>
+        <div class="profil__zeiger" id="profil-zeiger"></div>
+      </div>
+
+      <div class="wegpunkte" id="wegpunkte" hidden>
+        <h3>Unterwegs</h3>
+        <ol id="wegpunkte-liste"></ol>
+      </div>
+
+      <p class="hinweis">Alle Strecken können sich bis zum Renntag noch ändern, etwa wegen Baustellen oder Wasserstand. Kartendaten von OpenStreetMap, Strecken geplant mit komoot.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--nacht" id="ablauf">
+    <div class="huelle">
+      <div class="abschnitt__kopf">
+        <span class="marke">Der Renntag</span>
+        <h2>Ablauf</h2>
+        <p data-inhalt="datum-lang">Samstag, 31. Juli 2027</p>
+      </div>
+      <div class="ablauf">
+        <ol class="zeitplan" id="zeitplan"></ol>
+        <div class="ablauf__karte">
+          <h3>Wechselzone</h3>
+          <p>Schwimmstart, Wechselzone und Ziel liegen nebeneinander am <span data-inhalt="ort">Strandbad Seehausen am Staffelsee</span>. Dein Rad stellst du am Morgen auf den Platz mit deiner Startnummer.</p>
+          <dl>
+            <dt>Start</dt><dd><span data-inhalt="startzeit">08:00</span> Uhr</dd>
+            <dt>Ort</dt><dd data-inhalt="ort">Strandbad Seehausen am Staffelsee</dd>
+            <dt>Bahnhof</dt><dd>Murnau, etwa 20 Minuten zu Fuß</dd>
+            <dt>Karte</dt><dd><a href="https://www.openstreetmap.org/?mlat=47.68995&amp;mlon=11.17793#map=16/47.68995/11.17793" rel="noopener">Strandbad auf OpenStreetMap</a></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="teilnahme">
+    <div class="huelle">
+      <div class="teilnahme">
+        <div>
+          <div class="abschnitt__kopf">
+            <span class="marke">Teilnahme</span>
+            <h2>Startplatz und Spende</h2>
+          </div>
+          <p class="spende" data-inhalt="spende">Die Teilnahme kostet nichts. Wir gehen aber davon aus, dass jede Starterin und jeder Starter 50 Euro für einen guten Zweck spendet.</p>
+          <p>Die Anmeldung ist durch ein Passwort geschützt. Das Passwort bekommst du vom Roten Stern Murnau.</p>
+        </div>
+        <aside class="plaetze" aria-live="polite">
+          <div class="plaetze__zahl"><span id="plaetze-frei">150</span> <small id="plaetze-text">Startplätze</small></div>
+          <div class="balken"><div id="plaetze-balken"></div></div>
+          <dl>
+            <dt>Renntag</dt><dd data-inhalt="datum-lang">Samstag, 31. Juli 2027</dd>
+            <dt>Anmeldeschluss</dt><dd data-inhalt="anmeldeschluss-lang">30. Juni 2027</dd>
+            <dt>Mindestalter</dt><dd>18 Jahre</dd>
+            <dt>Spende</dt><dd>50 Euro, freiwillig</dd>
+          </dl>
+          <a class="knopf" href="anmeldung.html" id="plaetze-knopf">Jetzt anmelden</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" id="fragen">
+    <div class="huelle">
+      <div class="abschnitt__kopf">
+        <span class="marke">Fragen</span>
+        <h2>Was du wissen musst</h2>
+      </div>
+      <div class="fragen" id="fragen-liste"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fusszeile">
+  <div class="huelle">
+    <div class="fusszeile__raster">
+      <div>
+        <div class="fusszeile__verein"><img src="assets/img/logo.svg" alt="">Roter Stern Murnau</div>
+        <p>Veranstalter der Seven Island Halbdistanz am Staffelsee.</p>
+      </div>
+      <div>
+        <h3>Rennen</h3>
+        <ul>
+          <li><a href="#strecken">Strecken</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
+          <li><a href="anmeldung.html">Anmeldung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rechtliches</h3>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="admin/">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fusszeile__klein">Der Rote Stern Murnau ist ein fiktiver Verein. Verantwortlich für diese Seite ist die im Impressum genannte Person.</p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/gemeinsam.js"></script>
+<script src="assets/js/strecken.js"></script>
+<script src="assets/js/start.js"></script>
+</body>
+</html>

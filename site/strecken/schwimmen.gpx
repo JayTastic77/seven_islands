@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx version="1.1" creator="https://www.komoot.de" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Seven Island Halbdistanz, Schwimmen</name>
+    <author>
+      <link href="https://www.komoot.de">
+        <text>komoot</text>
+        <type>text/html</type>
+      </link>
+    </author>
+  </metadata>
+  <trk>
+    <name>Seven Island Halbdistanz, Schwimmen</name>
+    <type>hike</type>
+    <trkseg>
+      <trkpt lat="47.689946" lon="11.177931">
+        <ele>646.671681</ele>
+        <time>2026-12-05T12:48:19.706Z</time>
+      </trkpt>
+      <trkpt lat="47.689742" lon="11.177313">
+        <ele>646.671681</ele>
+        <time>2026-12-05T12:49:06.074Z</time>
+      </trkpt>
+      <trkpt lat="47.689802" lon="11.176179">
+        <ele>646.693163</ele>
+        <time>2026-12-05T12:50:22.702Z</time>
+      </trkpt>
+      <trkpt lat="47.689863" lon="11.175044">
+        <ele>646.743100</ele>
+        <time>2026-12-05T12:51:39.405Z</time>
+      </trkpt>
+      <trkpt lat="47.689924" lon="11.173910">
+        <ele>646.793717</ele>
+        <time>2026-12-05T12:52:56.040Z</time>
+      </trkpt>
+      <trkpt lat="47.690522" lon="11.172986">
+        <ele>646.859798</ele>
+        <time>2026-12-05T12:54:22.388Z</time>
+      </trkpt>
+      <trkpt lat="47.691119" lon="11.172061">
+        <ele>646.925862</ele>
+        <time>2026-12-05T12:55:48.714Z</time>
+      </trkpt>
+      <trkpt lat="47.691717" lon="11.171137">
+        <ele>647.012209</ele>
+        <time>2026-12-05T12:57:15.060Z</time>
+      </trkpt>
+      <trkpt lat="47.692261" lon="11.170579">
+        <ele>647.078546</ele>
+        <time>2026-12-05T12:58:21.217Z</time>
+      </trkpt>
+      <trkpt lat="47.692805" lon="11.170021">
+        <ele>647.214305</ele>
+        <time>2026-12-05T12:59:27.373Z</time>
+      </trkpt>
+      <trkpt lat="47.693349" lon="11.169464">
+        <ele>647.402461</ele>
+        <time>2026-12-05T13:00:33.491Z</time>
+      </trkpt>
+      <trkpt lat="47.694140" lon="11.169996">
+        <ele>647.605049</ele>
+        <time>2026-12-05T13:02:00.386Z</time>
+      </trkpt>
+      <trkpt lat="47.694121" lon="11.171038">
+        <ele>647.510996</ele>
+        <time>2026-12-05T13:03:10.600Z</time>
+      </trkpt>
+      <trkpt lat="47.694102" lon="11.172079">
+        <ele>647.417033</ele>
+        <time>2026-12-05T13:04:20.748Z</time>
+      </trkpt>
+      <trkpt lat="47.694083" lon="11.173121">
+        <ele>647.194272</ele>
+        <time>2026-12-05T13:05:30.964Z</time>
+      </trkpt>
+      <trkpt lat="47.693777" lon="11.174215">
+        <ele>646.838408</ele>
+        <time>2026-12-05T13:06:50.766Z</time>
+      </trkpt>
+      <trkpt lat="47.693471" lon="11.175308">
+        <ele>646.577653</ele>
+        <time>2026-12-05T13:08:10.506Z</time>
+      </trkpt>
+      <trkpt lat="47.693165" lon="11.176402">
+        <ele>646.585722</ele>
+        <time>2026-12-05T13:09:30.308Z</time>
+      </trkpt>
+      <trkpt lat="47.692494" lon="11.176294">
+        <ele>646.592551</ele>
+        <time>2026-12-05T13:10:37.851Z</time>
+      </trkpt>
+      <trkpt lat="47.691823" lon="11.176186">
+        <ele>646.637062</ele>
+        <time>2026-12-05T13:11:45.395Z</time>
+      </trkpt>
+      <trkpt lat="47.691152" lon="11.176078">
+        <ele>646.689598</ele>
+        <time>2026-12-05T13:12:52.939Z</time>
+      </trkpt>
+      <trkpt lat="47.690532" lon="11.176187">
+        <ele>646.733757</ele>
+        <time>2026-12-05T13:13:55.418Z</time>
+      </trkpt>
+      <trkpt lat="47.690125" lon="11.176859">
+        <ele>646.733757</ele>
+        <time>2026-12-05T13:14:56.314Z</time>
+      </trkpt>
+      <trkpt lat="47.689717" lon="11.177531">
+        <ele>646.733757</ele>
+        <time>2026-12-05T13:15:57.277Z</time>
+      </trkpt>
+      <trkpt lat="47.689946" lon="11.177931">
+        <ele>646.733757</ele>
+        <time>2026-12-05T13:16:32.651Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

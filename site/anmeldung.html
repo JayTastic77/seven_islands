@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anmeldung | Seven Island Halbdistanz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10304A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="kopfzeile">
+  <div class="huelle kopfzeile__innen">
+    <a class="kopfzeile__logo" href="./"><img src="assets/img/logo.svg" alt="">Seven Island</a>
+    <nav class="navigation" aria-label="Hauptnavigation" style="display:flex; position:static; background:none; padding:0; flex-direction:row">
+      <a href="./">Zur Startseite</a>
+    </nav>
+  </div>
+</header>
+
+<main class="seite">
+  <div class="seite__schmal">
+    <h1>Anmeldung</h1>
+    <p class="einleitung">Seven Island Halbdistanz am <span data-inhalt="datum-lang">Samstag, 31. Juli 2027</span>. Anmeldeschluss ist der <span data-inhalt="anmeldeschluss-lang">30. Juni 2027</span>.</p>
+
+    <!-- Schritt 0: noch nicht verbunden oder geschlossen -->
+    <div class="karte-box" id="gesperrt" hidden>
+      <p class="meldung meldung--info" id="gesperrt-text">Die Anmeldung ist noch nicht freigeschaltet. Schau bald wieder vorbei.</p>
+    </div>
+
+    <!-- Schritt 1: Passwort -->
+    <form class="karte-box formular" id="passwort-form" hidden novalidate>
+      <div class="feld">
+        <label for="passwort">Passwort für die Anmeldung</label>
+        <input type="password" id="passwort" name="passwort" autocomplete="off" required>
+        <small>Das Passwort bekommst du vom Roten Stern Murnau.</small>
+      </div>
+      <p class="meldung meldung--fehler" id="passwort-fehler" role="alert" hidden></p>
+      <div><button class="knopf" type="submit">Weiter</button></div>
+    </form>
+
+    <!-- Schritt 2: Formular -->
+    <form class="karte-box formular" id="anmelde-form" hidden novalidate>
+      <p class="meldung meldung--info" id="plaetze-info" hidden></p>
+      <div class="formular__reihe">
+        <div class="feld">
+          <label for="vorname">Vorname</label>
+          <input type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="80" required>
+        </div>
+        <div class="feld">
+          <label for="nachname">Nachname</label>
+          <input type="text" id="nachname" name="nachname" autocomplete="family-name" maxlength="80" required>
+        </div>
+      </div>
+      <div class="formular__reihe">
+        <div class="feld">
+          <label for="alter">Alter am Renntag</label>
+          <input type="number" id="alter" name="alter" min="18" max="99" inputmode="numeric" required>
+          <small>Mindestens 18 Jahre.</small>
+        </div>
+        <div class="feld">
+          <fieldset>
+            <legend>Geschlecht</legend>
+            <div class="auswahl">
+              <label><input type="radio" name="geschlecht" value="weiblich" required> weiblich</label>
+              <label><input type="radio" name="geschlecht" value="männlich"> männlich</label>
+              <label><input type="radio" name="geschlecht" value="divers"> divers</label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="feld">
+        <label for="strasse">Straße und Hausnummer</label>
+        <input type="text" id="strasse" name="strasse" autocomplete="street-address" maxlength="120" required>
+      </div>
+      <div class="formular__reihe formular__reihe--plz">
+        <div class="feld">
+          <label for="plz">PLZ</label>
+          <input type="text" id="plz" name="plz" autocomplete="postal-code" maxlength="10" required>
+        </div>
+        <div class="feld">
+          <label for="ort">Ort</label>
+          <input type="text" id="ort" name="ort" autocomplete="address-level2" maxlength="80" required>
+        </div>
+      </div>
+      <div class="feld">
+        <label for="email">E-Mail</label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="200" required>
+      </div>
+      <label class="haken"><input type="checkbox" id="datenschutz" required>
+        <span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen. Der Rote Stern Murnau darf meine Angaben speichern, um das Rennen zu organisieren.</span></label>
+      <label class="haken"><input type="checkbox" id="eigene-gefahr" required>
+        <span>Ich starte auf eigene Gefahr und bin gesund genug für eine Halbdistanz.</span></label>
+      <p class="meldung meldung--fehler" id="anmelde-fehler" role="alert" hidden></p>
+      <div><button class="knopf" type="submit" id="anmelde-knopf">Verbindlich anmelden</button></div>
+    </form>
+
+    <!-- Schritt 3: Bestätigung -->
+    <div class="karte-box erfolg" id="erfolg" hidden tabindex="-1">
+      <p class="meldung meldung--ok">Deine Anmeldung ist bei uns gespeichert.</p>
+      <p>Deine Startnummer</p>
+      <div class="erfolg__nummer" id="erfolg-nummer"></div>
+      <dl id="erfolg-daten"></dl>
+      <p id="erfolg-spende" data-inhalt="spende"></p>
+      <p>Mach am besten einen Screenshot dieser Seite. Eine Bestätigung per E-Mail verschicken wir im Moment nicht.</p>
+      <a class="knopf knopf--rand" href="./">Zur Startseite</a>
+    </div>
+  </div>
+</main>
+
+<footer class="fusszeile">
+  <div class="huelle">
+    <ul style="display:flex; gap:24px; flex-wrap:wrap">
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/js/gemeinsam.js"></script>
+<script src="assets/js/anmeldung.js"></script>
+</body>
+</html>

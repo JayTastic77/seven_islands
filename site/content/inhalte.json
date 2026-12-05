@@ -1,0 +1,50 @@
+{
+  "datum": "2027-07-31",
+  "startzeit": "08:00",
+  "ort": "Strandbad Seehausen am Staffelsee",
+  "anmeldeschluss": "2027-06-30",
+  "startplaetze": 150,
+  "spende": "Die Teilnahme kostet nichts. Wir gehen aber davon aus, dass jede Starterin und jeder Starter 50 Euro für einen guten Zweck spendet. Wie und wohin du spendest, entscheidest du selbst.",
+  "neuigkeiten": [
+    {
+      "datum": "2026-12-05",
+      "titel": "Die Seite ist online",
+      "text": "Strecken, Zeitplan und Anmeldung stehen. Das Passwort für die Anmeldung bekommst du vom Verein."
+    }
+  ],
+  "zeitplan": [
+    { "zeit": "06:30", "text": "Wechselzone öffnet, Startunterlagen am Strandbad abholen" },
+    { "zeit": "07:30", "text": "Wechselzone schließt, Wettkampfbesprechung am Ufer" },
+    { "zeit": "08:00", "text": "Start Schwimmen" },
+    { "zeit": "09:10", "text": "Zielschluss Schwimmen" },
+    { "zeit": "14:30", "text": "Zielschluss Rad" },
+    { "zeit": "17:30", "text": "Zielschluss Laufen" },
+    { "zeit": "18:00", "text": "Siegerehrung und Grillen am Strandbad" }
+  ],
+  "faq": [
+    {
+      "frage": "Wie alt muss ich sein?",
+      "antwort": "Am Renntag musst du mindestens 18 Jahre alt sein."
+    },
+    {
+      "frage": "Darf ich im Neoprenanzug schwimmen?",
+      "antwort": "Ja, bis zu einer Wassertemperatur von 24,5 Grad. Wir messen am Morgen des Renntags und sagen das Ergebnis in der Wettkampfbesprechung an."
+    },
+    {
+      "frage": "Ist die Radstrecke für Autos gesperrt?",
+      "antwort": "Nein. Es gilt die Straßenverkehrsordnung. Windschattenfahren ist verboten, und du brauchst einen Helm."
+    },
+    {
+      "frage": "Gibt es Verpflegung?",
+      "antwort": "Auf der Radstrecke gibt es zwei Verpflegungsstellen, auf der Laufstrecke vier. Dort bekommst du Wasser, Iso-Getränk, Bananen und Riegel."
+    },
+    {
+      "frage": "Kann ich als Staffel starten?",
+      "antwort": "Nein. Jede Person schwimmt, fährt und läuft die ganze Strecke selbst."
+    },
+    {
+      "frage": "Wie komme ich hin?",
+      "antwort": "Mit dem Zug bis Murnau, von dort gehst du etwa 20 Minuten zum Strandbad Seehausen. Mit dem Auto parkst du in Seehausen und folgst der Beschilderung."
+    }
+  ]
+}
