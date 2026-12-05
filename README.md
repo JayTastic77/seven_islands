@@ -1,2 +1,2 @@
 # seven_islands
-Webpage fuer Staffelseetraithlon
+Webpage fuer Staffelseetriathlon
