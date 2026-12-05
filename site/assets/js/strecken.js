@@ -87,10 +87,19 @@
     const s = STRECKEN[name];
 
     const karte = L.map(el, { scrollWheelZoom: false, zoomControl: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
+    // Luftbild der Bayerischen Vermessungsverwaltung (40 cm, CC BY 4.0), dazu die OSM-Karte zum Umschalten.
+    const luftbild = L.tileLayer.wms('https://geoservices.bayern.de/od/wms/dop/v1/dop40?', {
+      layers: 'by_dop40c',
+      format: 'image/jpeg',
+      maxZoom: 19,
+      attribution: 'Luftbild: <a href="https://geodaten.bayern.de">Bayerische Vermessungsverwaltung</a>, CC BY 4.0'
+    });
+    const strassenkarte = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
-    }).addTo(karte);
+    });
+    luftbild.addTo(karte);
+    L.control.layers({ 'Luftbild': luftbild, 'Karte': strassenkarte }, null, { collapsed: false, position: 'topright' }).addTo(karte);
 
     const linie = d.punkte.map((p) => [p.lat, p.lon]);
     L.polyline(linie, { color: '#FFFFFF', weight: 8, opacity: 0.9 }).addTo(karte);
