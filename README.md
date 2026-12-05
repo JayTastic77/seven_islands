@@ -1,7 +1,7 @@
 # Seven Island Halbdistanz
 
 Webseite für den Triathlon am Staffelsee, ausgerichtet vom (fiktiven) Roten Stern Murnau.
-1,9 km Schwimmen um zwei Inseln, 114 km Rad und 20,6 km Laufen um alle sieben.
+1,9 km Schwimmen um zwei Inseln, 90,6 km Rad und 20,8 km Laufen um alle sieben.
 
 - Seite: https://jaytastic77.github.io/seven_islands/
 - Admin: https://jaytastic77.github.io/seven_islands/admin/
