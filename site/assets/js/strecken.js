@@ -6,7 +6,7 @@
 
   const STRECKEN = {
     schwimmen: { datei: 'strecken/schwimmen.gpx', farbe: '#1A84B8', komoot: '3416071080', inseln: 2, profil: false },
-    rad:       { datei: 'strecken/rad.gpx',       farbe: '#2E7D4F', komoot: '1897517508', inseln: 7, profil: true },
+    rad:       { datei: 'strecken/rad.gpx',       farbe: '#2E7D4F', komoot: '3416556062', inseln: 7, profil: true },
     laufen:    { datei: 'strecken/laufen.gpx',    farbe: '#C8321F', komoot: '3416076303', inseln: 7, profil: true }
   };
 
