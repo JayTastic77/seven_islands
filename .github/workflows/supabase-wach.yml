@@ -1,0 +1,29 @@
+name: Supabase wach halten
+
+# Kostenlose Supabase-Projekte schlafen nach 7 Tagen ohne Zugriff ein.
+# Dieser Job fragt die Datenbank alle drei Tage einmal an.
+# Braucht zwei Repository-Variablen (Settings → Secrets and variables → Actions → Variables):
+#   SUPABASE_URL  z. B. https://abcd.supabase.co
+#   SUPABASE_KEY  der Publishable key oder anon key (öffentlich, kein Geheimnis)
+on:
+  schedule:
+    - cron: '17 4 */3 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  anfragen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Datenbank anfragen
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ vars.SUPABASE_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "SUPABASE_URL oder SUPABASE_KEY fehlt, nichts zu tun."
+            exit 0
+          fi
+          curl -fsS -X POST "$URL/rest/v1/rpc/anmeldestatus" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'

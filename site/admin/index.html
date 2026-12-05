@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Seven Island Halbdistanz</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10304A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+
+<header class="kopfzeile">
+  <div class="huelle kopfzeile__innen">
+    <a class="kopfzeile__logo" href="../"><img src="../assets/img/logo.svg" alt="">Seven Island Admin</a>
+    <nav class="navigation" id="admin-nav" aria-label="Admin-Navigation" style="display:flex; position:static; background:none; padding:0; flex-direction:row" hidden>
+      <a href="#anmeldungen" data-bereich="anmeldungen">Anmeldungen</a>
+      <a href="#inhalte" data-bereich="inhalte">Inhalte</a>
+      <a href="#einstellungen" data-bereich="einstellungen">Einstellungen</a>
+      <button class="knopf knopf--klein knopf--hell" type="button" id="abmelden">Abmelden</button>
+    </nav>
+  </div>
+</header>
+
+<main class="seite">
+  <div class="huelle">
+
+    <!-- Login -->
+    <section id="login" hidden>
+      <div class="seite__schmal" style="max-width:460px">
+        <h1>Admin-Login</h1>
+        <p class="meldung meldung--info" id="nicht-verbunden" hidden>Supabase ist noch nicht verbunden. Trag Projekt-URL und Key in <code>assets/js/config.js</code> ein.</p>
+        <form class="karte-box formular" id="login-form" novalidate>
+          <div class="feld">
+            <label for="login-email">E-Mail</label>
+            <input type="email" id="login-email" autocomplete="username" required>
+          </div>
+          <div class="feld">
+            <label for="login-passwort">Passwort</label>
+            <input type="password" id="login-passwort" autocomplete="current-password" required>
+          </div>
+          <p class="meldung meldung--fehler" id="login-fehler" role="alert" hidden></p>
+          <div><button class="knopf" type="submit">Anmelden</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Anmeldungen -->
+    <section id="bereich-anmeldungen" class="bereich" hidden>
+      <div class="admin-kopf">
+        <h1 style="margin:0">Anmeldungen</h1>
+        <div class="admin-werkzeuge">
+          <input type="search" id="suche" placeholder="Suchen nach Name, Ort, E-Mail" aria-label="Anmeldungen durchsuchen">
+          <button class="knopf knopf--klein knopf--rand" type="button" id="neu-laden">Neu laden</button>
+          <button class="knopf knopf--klein" type="button" id="csv">Als CSV herunterladen</button>
+        </div>
+      </div>
+      <div class="admin-statistik" id="statistik"></div>
+      <div class="tabelle-huelle">
+        <table class="tabelle">
+          <thead>
+            <tr>
+              <th data-sort="startnummer">Nr.</th>
+              <th data-sort="nachname">Name</th>
+              <th data-sort="alter_jahre">Alter</th>
+              <th data-sort="geschlecht">Geschlecht</th>
+              <th data-sort="ort">Adresse</th>
+              <th data-sort="email">E-Mail</th>
+              <th data-sort="angemeldet_am">Angemeldet</th>
+              <th data-sort="spende_eingegangen">Spende</th>
+              <th>Notiz</th>
+              <th><span class="sr-only">Aktionen</span></th>
+            </tr>
+          </thead>
+          <tbody id="tabelle"></tbody>
+        </table>
+      </div>
+      <p class="hinweis" id="tabelle-hinweis"></p>
+    </section>
+
+    <!-- Inhalte -->
+    <section id="bereich-inhalte" class="bereich" hidden>
+      <div class="admin-kopf"><h1 style="margin:0">Inhalte der Seite</h1></div>
+      <p class="einleitung" style="font-size:16px">Diese Angaben erscheinen auf der Startseite und der Anmeldeseite. Strecken, Inseltexte und Logo änderst du im GitHub-Repo.</p>
+      <form class="karte-box formular" id="inhalte-form" novalidate>
+        <div class="formular__reihe">
+          <div class="feld"><label for="i-datum">Renntag</label><input type="date" id="i-datum" required></div>
+          <div class="feld"><label for="i-startzeit">Startzeit</label><input type="time" id="i-startzeit"></div>
+        </div>
+        <div class="formular__reihe">
+          <div class="feld"><label for="i-ort">Ort</label><input type="text" id="i-ort"></div>
+          <div class="feld"><label for="i-anmeldeschluss">Anmeldeschluss</label><input type="date" id="i-anmeldeschluss"></div>
+        </div>
+        <div class="feld">
+          <label for="i-spende">Text zur Spende</label>
+          <textarea id="i-spende" rows="3"></textarea>
+        </div>
+        <div class="feld">
+          <label for="i-neuigkeiten">Neuigkeiten</label>
+          <textarea id="i-neuigkeiten" rows="5"></textarea>
+          <small>Eine Neuigkeit pro Zeile: Datum | Titel | Text, zum Beispiel 2027-03-01 | Strecke steht | Die Radstrecke ist final.</small>
+        </div>
+        <div class="feld">
+          <label for="i-zeitplan">Zeitplan am Renntag</label>
+          <textarea id="i-zeitplan" rows="8"></textarea>
+          <small>Ein Punkt pro Zeile: Uhrzeit | Programmpunkt, zum Beispiel 08:00 | Start Schwimmen.</small>
+        </div>
+        <div class="feld">
+          <label for="i-faq">Fragen und Antworten</label>
+          <textarea id="i-faq" rows="10"></textarea>
+          <small>Eine Frage pro Zeile: Frage | Antwort.</small>
+        </div>
+        <p class="meldung" id="inhalte-meldung" role="status" hidden></p>
+        <div><button class="knopf" type="submit">Inhalte speichern</button></div>
+      </form>
+    </section>
+
+    <!-- Einstellungen -->
+    <section id="bereich-einstellungen" class="bereich" hidden>
+      <div class="admin-kopf"><h1 style="margin:0">Einstellungen</h1></div>
+      <form class="karte-box formular" id="einstellungen-form" novalidate style="margin-bottom:24px">
+        <h2 style="margin:0">Anmeldung</h2>
+        <label class="haken"><input type="checkbox" id="e-offen"><span>Anmeldung ist geöffnet</span></label>
+        <div class="feld" style="max-width:240px">
+          <label for="e-startplaetze">Startplätze</label>
+          <input type="number" id="e-startplaetze" min="0" max="5000" required>
+        </div>
+        <p class="meldung" id="einstellungen-meldung" role="status" hidden></p>
+        <div><button class="knopf" type="submit">Speichern</button></div>
+      </form>
+      <form class="karte-box formular" id="passwort-form" novalidate>
+        <h2 style="margin:0">Passwort für die Anmeldung</h2>
+        <p style="margin:0; color:var(--text-2)">Das aktuelle Passwort steht nur verschlüsselt in der Datenbank und lässt sich nicht anzeigen. Hier kannst du ein neues festlegen.</p>
+        <div class="feld" style="max-width:360px">
+          <label for="e-passwort">Neues Passwort</label>
+          <input type="text" id="e-passwort" autocomplete="off" minlength="6" required>
+          <small>Mindestens 6 Zeichen.</small>
+        </div>
+        <p class="meldung" id="passwort-meldung" role="status" hidden></p>
+        <div><button class="knopf" type="submit">Passwort ändern</button></div>
+      </form>
+    </section>
+
+  </div>
+</main>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.js"></script>
+<script src="../assets/js/gemeinsam.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
